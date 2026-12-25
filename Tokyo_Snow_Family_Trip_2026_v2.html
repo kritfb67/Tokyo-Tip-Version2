@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokyo & Snow Family Trip 2026–2027 Dashboard (v2 Updated)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+    }
+    .apple-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+    .tab-btn.active {
+      background-color: #1d1d1f;
+      color: #ffffff;
+    }
+    .day-pill.active {
+      background-color: #0071e3;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 24px;
+      bottom: -16px;
+      width: 2px;
+      background-color: #e5e5ea;
+    }
+    .timeline-item:last-child .timeline-line::before {
+      display: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased pb-16">
+
+  <!-- Top Navigation / Header -->
+  <header class="bg-white/85 backdrop-blur-md sticky top-0 z-30 border-b border-gray-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600">26 ธ.ค. 2026 – 1 ม.ค. 2027</span>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">v2 • อัปเดตตั๋วจริง & ทางเข้า-ออกละเอียด</span>
+          <span class="text-xs font-medium text-gray-500">7 วัน 5 คืน</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 mt-1">Tokyo & Snow Family Trip Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs sm:text-sm bg-gray-100 px-3.5 py-2 rounded-2xl">
+        <div>
+          <span class="text-gray-500 block text-[11px]">ที่พักหลัก (5 คืน)</span>
+          <span class="font-semibold text-gray-800">Keisei Richmond Hotel Kinshicho</span>
+        </div>
+        <div class="h-6 w-px bg-gray-300"></div>
+        <div>
+          <span class="text-gray-500 block text-[11px]">สมาชิก</span>
+          <span class="font-semibold text-gray-800">ผู้ใหญ่ 2 + เด็ก 1 (7 ปี)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+    <!-- Important Alerts Banner -->
+    <div class="apple-card p-4 bg-gradient-to-r from-amber-50 to-orange-50/60 border-amber-200/70">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs text-amber-950">
+        <span class="font-bold whitespace-nowrap flex items-center gap-1.5">⚠️ สรุปจุดอัปเดตสำคัญ:</span>
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+          <span>• JR Wide Pass ปรับเป็น <strong>40,000¥</strong> (มี.ค. 2026)</span>
+          <span>• ใส่ตั๋วจริง <strong>Tanigawa 471 / 412</strong> แล้ว</span>
+          <span>• <strong>31 ธ.ค.</strong> LEGOLAND ปิด 17:00 น. / Arcakit ปิด 18:00 น. (1 ม.ค. ปิดทั้งตึก)</span>
+          <span>• DisneySea <strong>Raging Spirits</strong> สูงขั้นต่ำ <strong>117 ซม.</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">งบประมาณหน้างานทั้งหมด</span>
+          <span class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-sm">💰</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-total-thb">~43,018 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-total-jpy">187,035 เยน (100¥ ≈ 23฿)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+          <label class="flex items-center gap-1.5 cursor-pointer text-gray-600 select-none">
+            <input type="checkbox" id="toggle-dpa" checked class="rounded text-blue-600 focus:ring-0">
+            <span>รวมบัตรด่วน Disney DPA</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">1. ค่าเดินทางในญี่ปุ่น</span>
+          <span class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🚄</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-transport-thb">~11,359 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-transport-jpy">49,385 เยน (26.4%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          JR Wide Pass 40,000¥ + Keisei Bus + IC Card
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">2. ค่าเข้าสถานที่ & กิจกรรม</span>
+          <span class="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center text-sm">🎟️</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-ticket-thb">~16,641 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-ticket-jpy">72,350 เยน (38.7%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          DisneySea, GALA, Skytree, Shibuya Sky, LEGO
+        </div>
+      </div>
+
+      <div class="apple-card p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-gray-500">3. ค่าอาหาร & เครื่องดื่ม (7 วัน)</span>
+          <span class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-sm">🍜</span>
+        </div>
+        <div class="mt-3">
+          <div class="text-2xl font-bold text-gray-900" id="kpi-food-thb">~15,019 ฿</div>
+          <div class="text-xs text-gray-500 mt-0.5" id="kpi-food-jpy">65,300 เยน (34.9%)</div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-gray-100 text-[11px] text-gray-500 truncate">
+          เฉลี่ย ~9,000–14,000 เยน/วัน (สำหรับ 3 คน)
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Section Navigation Tabs -->
+    <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-200/70 w-fit">
+      <button onclick="switchMainTab('itinerary')" id="tab-itinerary" class="tab-btn active px-4 py-2 rounded-xl text-sm font-medium transition">
+        🗺️ แผนเดินทางรายวัน (ละเอียด)
+      </button>
+      <button onclick="switchMainTab('guide')" id="tab-guide" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        🧭 คู่มือมือใหม่ (JR Pass / Suica / GO Taxi)
+      </button>
+      <button onclick="switchMainTab('attractions')" id="tab-attractions" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        🎢 สถานที่ & ค่าเข้าชม
+      </button>
+      <button onclick="switchMainTab('food')" id="tab-food" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        🍱 ร้านอาหาร & แหล่งช้อปปิ้ง
+      </button>
+      <button onclick="switchMainTab('budget')" id="tab-budget" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 transition">
+        📊 ตารางสรุปงบประมาณ
+      </button>
+    </div>
+
+    <!-- TAB 1: DAILY STEP-BY-STEP ITINERARY -->
+    <div id="view-itinerary" class="space-y-5">
+      <!-- Day Selector Pills -->
+      <div class="flex overflow-x-auto gap-2 pb-1 no-scrollbar" id="day-pills-container"></div>
+
+      <!-- Selected Day Detail Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Left 2 Cols: Step-by-Step Timeline -->
+        <div class="lg:col-span-2 apple-card p-6" id="day-timeline-card"></div>
+
+        <!-- Right Col: Day Summary, Tickets, Food & Shopping -->
+        <div class="space-y-5" id="day-side-card"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FIRST-TIMER GUIDE (JR PASS / IC CARD / GO TAXI / BACKUP) -->
+    <div id="view-guide" class="hidden space-y-6">
+      <!-- Section A: Narita Terminal 2 Pickup -->
+      <div class="apple-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">1. การรับตั๋ว JR TOKYO Wide Pass & การซื้อบัตร IC Card ที่สนามบินนาริตะ (T2)</h2>
+            <p class="text-xs text-gray-500 mt-0.5">ทำครบได้ในที่เดียวที่ชั้น <strong>B1 (สถานี Narita Airport Terminal 2·3 Station)</strong></p>
+          </div>
+          <span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">
+            ✅ เคาน์เตอร์เดียวกันได้!
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="border border-blue-100 bg-blue-50/40 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-blue-950">🅰️ แบบง่ายที่สุดสำหรับมือใหม่: เคาน์เตอร์เดียวจบ</h3>
+            <p class="text-xs text-gray-700 leading-relaxed">
+              เดินออกจากประตูผู้โดยสารขาเข้า (Arrivals ชั้น 1F) มองป้าย <strong>“Railways / Train (鉄道)”</strong> ลงบันไดเลื่อนไปชั้นใต้ดิน <strong>B1</strong> แล้วเดินเข้าห้องกระจกสีแดง-ขาวชื่อ <strong>JR EAST Travel Service Center</strong>
+            </p>
+            <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4">
+              <li><strong>สิ่งที่ต้องยื่น:</strong> พาสปอร์ตตัวจริงทั้ง 3 เล่ม + QR Code/รหัสการจอง JR Pass + อีเมลยืนยันการจองที่นั่ง <em>Tanigawa 471 / 412</em></li>
+              <li><strong>สิ่งที่ได้รับพร้อมกัน:</strong> บัตร <strong>JR TOKYO Wide Pass (3 ใบ)</strong> + <strong>ตั๋วที่นั่ง Shinkansen (Reserved Seat)</strong> ขาไป-ขากลับ + แจ้งพนักงานซื้อบัตร <strong>Welcome Suica (ผู้ใหญ่ 2 ใบ + เด็ก 1 ใบ)</strong> ได้ที่เคาน์เตอร์เดียวกันเลย</li>
+              <li><strong>ข้อควรรู้ของ Child Welcome Suica:</strong> ต้องให้พนักงานดูพาสปอร์ตลูกสาวเพื่อยืนยันอายุ (6–11 ปี) เพื่อให้บัตรคิดค่าโดยสารครึ่งราคาอัตโนมัติ</li>
+            </ul>
+          </div>
+
+          <div class="border border-emerald-100 bg-emerald-50/40 rounded-2xl p-4 space-y-2.5">
+            <h3 class="font-bold text-sm text-emerald-950">🅱️ แบบไว (หากคิวเคาน์เตอร์ยาวมาก): แยกใช้ตู้ 2 จุด</h3>
+            <ul class="text-xs text-gray-700 space-y-2 list-disc pl-4">
+              <li>
+                <strong>รับ JR Pass + ตั๋วจองที่นั่ง GALA:</strong> ใช้ตู้ <strong>Reserved Seat Ticket Vending Machine (สีดำ/เขียว มีช่องสแกนพาสปอร์ต)</strong> หน้าทางเข้าสถานีชั้น B1 — กดเลือกภาษา English/ไทย → ปุ่ม <em>“QR Code / Receive Reserved Ticket”</em> → สแกน QR & พาสปอร์ตทีละเล่ม เครื่องจะพิมพ์พาสและตั๋วที่นั่งให้ครบ
+              </li>
+              <li>
+                <strong>ซื้อบัตร Welcome Suica:</strong> เดินไปที่ตู้ <strong>Welcome Suica Ticket Vending Machine</strong> (ตู้สีแดง-ชมพูลายซากุระ ข้างๆ สถานี) เลือกจำนวนเงิน (เช่น 3,000–5,000¥) — <em>สำหรับบัตรเด็ก (Child) แนะนำกดซื้อที่เคาน์เตอร์หรือถามพนักงานใกล้ตู้เพื่อให้ตรวจสอบพาสปอร์ต</em>
+              </li>
+              <li>
+                <strong>เงื่อนไขบัตร Welcome Suica:</strong> ไม่มีค่ามัดจำ (ต่างจาก Suica ปกติที่มัดจำ 500¥) ใช้ได้ <strong>28 วัน</strong> เติมเงินด้วย <strong>เงินสดเยนเท่านั้น</strong> (ที่ตู้รถไฟหรือร้านสะดวกซื้อ 7-Eleven/Lawson) และ <strong>ไม่สามารถขอคืนเงินที่เหลือได้</strong> จึงควรทยอยเติมพอดีใช้
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-gray-50 border border-gray-200 rounded-xl p-3.5 text-xs text-gray-700">
+          <strong>💡 วิธีใช้ JR Pass และ Welcome Suica ไม่ให้สับสน:</strong> วันที่ <strong>27–29 ธ.ค.</strong> ให้ใช้ <strong>บัตร JR TOKYO Wide Pass</strong> สอดเข้าช่องตั๋ว (ไม่ใช่แตะ!) เฉพาะรถไฟ JR และชินคันเซ็นเท่านั้น <em>*ถ้าเป็นรถไฟใต้ดิน Metro/Toei, รถไฟ Yurikamome, Tobu หรือรถบัส ต้องแตะบัตร Welcome Suica</em> ส่วนเวลาผ่านช่องแตะบัตรของลูกสาว ให้เดินผ่านชิดๆ กันหรือให้น้องเดินนำก่อนเพื่อไม่ให้ประตูกั้นหนีบครับ
+        </div>
+      </div>
+
+      <!-- Section B: Shinkansen Reserved Seat Summary -->
+      <div class="apple-card p-6">
+        <h2 class="text-lg font-bold text-gray-900 mb-3">2. ตั๋วชินคันเซ็นไป–กลับ GALA Yuzawa (จองเรียบร้อยแล้ว)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sky-900 text-sm">🚄 ขาไป • จันทร์ 28 ธ.ค. 2026</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-200/70 text-sky-900 font-semibold">Tanigawa 471</span>
+            </div>
+            <div class="text-lg font-bold text-gray-900">TOKYO 07:36 ➔ GALA YUZAWA 09:03</div>
+            <div class="mt-2 space-y-1 text-gray-700">
+              <p><strong>ตู้โดยสาร:</strong> ตู้ที่ <strong>10 (Car 10 / 10号車)</strong></p>
+              <p><strong>เลขที่นั่ง:</strong> <strong>16E, 17D, 17E</strong> (ผู้ใหญ่ 2 + เด็ก 1)</p>
+              <p><strong>การยืนรอ:</strong> ดูป้ายสีเขียว-เหลืองบนพื้นชานชาลา (Shinkansen Track 20–23) ที่เขียนว่า <strong>Tanigawa / Car 10</strong></p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-indigo-900 text-sm">🚄 ขากลับ • จันทร์ 28 ธ.ค. 2026</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-200/70 text-indigo-900 font-semibold">Tanigawa 412</span>
+            </div>
+            <div class="text-lg font-bold text-gray-900">GALA YUZAWA 15:56 ➔ TOKYO 17:20</div>
+            <div class="mt-2 space-y-1 text-gray-700">
+              <p><strong>ตู้โดยสาร:</strong> ตู้ที่ <strong>9 (Car 9 / 9号車)</strong></p>
+              <p><strong>เลขที่นั่ง:</strong> <strong>6A, 6B, 6C</strong> (นั่งเรียงติดกัน 3 คน)</p>
+              <p><strong>เวลาเผื่อที่สถานี:</strong> มาถึงอาคาร Cowabunga/สถานี GALA อย่างช้า <strong>15:00–15:25 น.</strong> (เผื่อเวลา 30–60 นาที)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section C: GO Taxi App Guide -->
+      <div class="apple-card p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">3. วิธีจองแท็กซี่ล่วงหน้าผ่านแอป GO (สำหรับแผนสำรอง Day 5 DisneySea)</h2>
+            <p class="text-xs text-gray-500 mt-0.5">ใช้ได้จริงสำหรับนักท่องเที่ยวไทย รองรับเบอร์ไทย และเมนูภาษาอังกฤษ</p>
+          </div>
+          <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full">
+            ✅ จองล่วงหน้าได้ 15 นาที – 7 วัน
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-gray-50 rounded-2xl p-4 space-y-2 border border-gray-100">
+            <h3 class="font-bold text-gray-900">📲 ขั้นตอนที่ 1: เตรียมจากไทย</h3>
+            <ol class="list-decimal pl-4 space-y-1 text-gray-700">
+              <li>โหลดแอป <strong>“GO / Taxi app for Japan”</strong> (App Store / Google Play)</li>
+              <li>สมัครด้วย <strong>เบอร์มือถือไทย</strong> ที่รับ SMS OTP ได้ (หากไม่ได้รับ OTP ระบบมีให้ยืนยันด้วยรูปพาสปอร์ต+เซลฟี่)</li>
+              <li>ตั้งชื่อภาษาอังกฤษ <strong>ไม่ต้องเว้นวรรค</strong></li>
+              <li>ผูกบัตรเครดิต/Travel Card ใน <strong>GO Pay</strong> (Visa, Mastercard, JCB, AMEX) — <em>บัญชีเบอร์ต่างชาติต้องจ่ายผ่าน GO Pay ในแอปเท่านั้น ใช้เงินสดในรถไม่ได้</em></li>
+            </ol>
+          </div>
+
+          <div class="bg-gray-50 rounded-2xl p-4 space-y-2 border border-gray-100">
+            <h3 class="font-bold text-gray-900">🗓️ ขั้นตอนที่ 2: การกดจองล่วงหน้า</h3>
+            <ol class="list-decimal pl-4 space-y-1 text-gray-700">
+              <li>เปิดแอป เลือกเมนู <strong>“AI Reservation” (จองล่วงหน้า)</strong></li>
+              <li>ตั้งเวลาที่ต้องการ (เช่น วันที่ 30 ธ.ค. เวลา 07:00 น.) — จองได้ล่วงหน้า <strong>15 นาที ถึง 7 วัน</strong></li>
+              <li>ปักหมุดจุดรับที่ <strong>หน้าทางเข้าโรงแรม Keisei Richmond Hotel Kinshicho</strong> (ริมถนนจุดจอดรถได้)</li>
+              <li>พิมพ์จุดหมายเป็นภาษาอังกฤษ: <strong>“Tokyo DisneySea”</strong> (หรือเลือก Tokyo DisneySea Bus Terminal / Taxi Stand)</li>
+              <li>ตอนรถมารับ จะมี <strong>รหัสยืนยัน 3 หลัก</strong> ขึ้นบนหน้าจอ ให้ยื่นหรืออ่านให้คนขับดู</li>
+            </ol>
+          </div>
+
+          <div class="bg-gray-50 rounded-2xl p-4 space-y-2 border border-gray-100">
+            <h3 class="font-bold text-gray-900">💴 ค่าใช้จ่ายโดยประมาณ & ข้อควรระวัง</h3>
+            <ul class="list-disc pl-4 space-y-1 text-gray-700">
+              <li><strong>ค่าโดยสารมิเตอร์ (Kinshicho ➔ DisneySea):</strong> ~6,500–8,000 เยน (วิ่ง ~15–25 นาที)</li>
+              <li><strong>ค่าบริการเพิ่มของแอป GO:</strong> ค่าเรียกรถ (Pickup fee) ~500¥ + ค่าแอป ~100¥ + <strong>ค่าจองล่วงหน้า (AI Reservation) ~370–980¥</strong></li>
+              <li><strong>ข้อควรระวัง:</strong> แอป GO ไม่การันตีเวลาถึงเป๊ะๆ และไม่มีคาร์ซีท หากช่วงเช้า 30 ธ.ค. รถติดหรือไม่มีรถว่าง ระบบอาจยกเลิกและคืนค่าจองล่วงหน้าให้ (ควรเปิดเช็คแอปก่อนเวลาจริง 15–20 นาที)</li>
+              <li><strong>ทางเลือกสำรอง:</strong> ให้เคาน์เตอร์โรงแรมช่วยเรียกแท็กซี่ หรือขึ้นรถไฟตามแผนสำรองด้านล่าง</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section D: New Year Holiday Alert Table -->
+      <div class="apple-card p-6 overflow-x-auto">
+        <h2 class="text-lg font-bold text-gray-900 mb-3">4. สรุปเวลาเปิด–ปิดพิเศษช่วงสิ้นปี (31 ธ.ค. 2026 – 1 ม.ค. 2027)</h2>
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase">
+              <th class="py-2.5 px-3">สถานที่</th>
+              <th class="py-2.5 px-3">พฤหัส 31 ธ.ค. 2026</th>
+              <th class="py-2.5 px-3">ศุกร์ 1 ม.ค. 2027</th>
+              <th class="py-2.5 px-3">คำแนะนำ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-xs">
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-gray-900">LEGOLAND Discovery Center (Odaiba)</td>
+              <td class="py-2.5 px-3 text-amber-700 font-semibold">เปิด 10:00 – 17:00 น. (ปิดเร็ว)</td>
+              <td class="py-2.5 px-3">เปิดให้บริการ (เช็ครอบก่อน)</td>
+              <td class="py-2.5 px-3">ในแผน Day 6 ปรับให้เข้า LEGOLAND ก่อนช่วงเที่ยงแล้ว</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-gray-900">DiverCity Tokyo Plaza (Gundam)</td>
+              <td class="py-2.5 px-3 text-amber-700 font-semibold">ร้านค้า 10:00–19:00 | อาหาร 11:00–20:00</td>
+              <td class="py-2.5 px-3">ร้านค้า 12:00–19:00 | อาหาร 12:00–20:00</td>
+              <td class="py-2.5 px-3">ดูหุ่นยนต์ Unicorn Gundam และ Gundam Base หลังออกจาก LEGOLAND ได้ทัน</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-gray-900">Arcakit Kinshicho (Daiso / Akachan Honpo)</td>
+              <td class="py-2.5 px-3 text-amber-700 font-semibold">ทั้งตึกปิด 18:00 น.</td>
+              <td class="py-2.5 px-3 text-red-600 font-bold">ปิดทั้งตึก</td>
+              <td class="py-2.5 px-3">ควรซื้อของฝาก/ของใช้เด็กให้เสร็จภายในวันที่ 27–30 ธ.ค.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-gray-900">งาน Comic Market 109 (Tokyo Big Sight)</td>
+              <td class="py-2.5 px-3 text-amber-700 font-semibold">วันสุดท้าย (เลิก 16:00–17:00 น.)</td>
+              <td class="py-2.5 px-3">—</td>
+              <td class="py-2.5 px-3">รถไฟ Yurikamome ช่วงบ่าย-เย็น 31 ธ.ค. คนจะแน่นกว่าปกติมาก เผื่อเวลากลับ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: ATTRACTIONS & TICKETS -->
+    <div id="view-attractions" class="hidden space-y-5">
+      <div class="apple-card p-6 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">รายละเอียดสถานที่ท่องเที่ยว & ค่าใช้จ่ายเข้าสถานที่</h2>
+            <p class="text-xs text-gray-500">คำนวณสำหรับผู้ใหญ่ 2 คน + ลูกสาว 1 คน (อายุ 7 ปี ส่วนสูง ~122–125 ซม.)</p>
+          </div>
+          <span class="text-xs bg-indigo-50 text-indigo-700 font-medium px-3 py-1.5 rounded-full">
+            ✅ อัปเดต: Raging Spirits จำกัดความสูง 117–195 ซม. (น้องเล่นได้หากสูงเกิน 117 ซม.)
+          </span>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase">
+              <th class="py-3 px-3">วัน</th>
+              <th class="py-3 px-3">สถานที่ท่องเที่ยว</th>
+              <th class="py-3 px-3">ไฮไลท์ & กิจกรรม</th>
+              <th class="py-3 px-3">อัตราค่าเข้า (เยน)</th>
+              <th class="py-3 px-3 text-right">รวม (บาท)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100" id="attractions-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: FOOD & SHOPPING -->
+    <div id="view-food" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="apple-card p-6">
+          <h2 class="text-lg font-bold text-gray-900 mb-1">🍽️ แนะนำร้านอาหารแต่ละมื้อ</h2>
+          <p class="text-xs text-gray-500 mb-4">คัดเลือกร้านที่เดินทางสะดวกตามเส้นทางและเหมาะสำหรับครอบครัว</p>
+          <div class="space-y-4" id="food-guide-container"></div>
+        </div>
+        <div class="apple-card p-6">
+          <h2 class="text-lg font-bold text-gray-900 mb-1">🛍️ แหล่ง Shopping ไฮไลท์ประจำทริป</h2>
+          <p class="text-xs text-gray-500 mb-4">พิกัดช้อปปิ้งของเล่นเด็ก คาแรคเตอร์ และของฝาก Tax-Free</p>
+          <div class="space-y-4" id="shopping-guide-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: FULL BUDGET TABLE -->
+    <div id="view-budget" class="hidden space-y-6">
+      <div class="apple-card p-6 overflow-x-auto">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-gray-900">📊 ตารางสรุปงบประมาณรายวัน (อัปเดต JR Pass 40,000¥)</h2>
+          <p class="text-xs text-gray-500">รวมค่าใช้จ่ายหน้างานทั้งหมดสำหรับผู้ใหญ่ 2 คน + เด็ก 1 คน (ไม่รวมค่าตั๋วเครื่องบิน โรงแรม และช้อปปิ้งส่วนตัว)</p>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase">
+              <th class="py-3 px-3">วันที่</th>
+              <th class="py-3 px-3">ค่าเดินทาง</th>
+              <th class="py-3 px-3">ค่าเข้าสถานที่ & กิจกรรม</th>
+              <th class="py-3 px-3">ค่าอาหาร (3 คน)</th>
+              <th class="py-3 px-3 text-right">รวม (JPY)</th>
+              <th class="py-3 px-3 text-right">รวม (THB)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100" id="budget-table-body"></tbody>
+          <tfoot class="bg-gray-50 font-bold text-gray-900 border-t-2 border-gray-200">
+            <tr>
+              <td colspan="4" class="py-3.5 px-3 text-right">รวมงบประมาณหน้างานทั้งหมดตลอด 7 วัน</td>
+              <td class="py-3.5 px-3 text-right text-blue-600" id="table-grand-jpy">187,035 เยน</td>
+              <td class="py-3.5 px-3 text-right text-blue-600" id="table-grand-thb">~43,018 บาท</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="apple-card p-5 bg-gradient-to-br from-blue-50 to-white border-blue-100">
+          <h3 class="font-bold text-blue-900 text-sm mb-1.5">💳 สัดส่วนการจ่ายผ่านบัตร (Travel Card / Credit Card)</h3>
+          <p class="text-xs text-blue-800 leading-relaxed">
+            ค่าบัตร JR TOKYO Wide Pass (40,000¥ = ผู้ใหญ่ 16,000¥×2 + เด็ก 8,000¥) และบัตรเข้าสถานที่ล่วงหน้า (DisneySea, Shibuya Sky, Skytree, LEGOLAND) สามารถตัดผ่านบัตรออนไลน์จากไทยได้ทั้งหมด รวมถึงค่าแท็กซี่ GO Pay หากใช้แผนสำรอง
+          </p>
+        </div>
+        <div class="apple-card p-5 bg-gradient-to-br from-emerald-50 to-white border-emerald-100">
+          <h3 class="font-bold text-emerald-900 text-sm mb-1.5">💴 เงินสดเยนที่แนะนำให้แลกติดตัว</h3>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            แนะนำแลกเงินสดติดตัวไว้ประมาณ <strong>90,000 – 100,000 เยน</strong> สำหรับเติมเงินลงบัตร Welcome Suica (เงินสดเท่านั้น!) ค่าอาหารตามร้านท้องถิ่น ตลาด Ameyoko และค่าเช่าอุปกรณ์ที่ GALA Yuzawa
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const RATE = 0.23; // 100 JPY = 23 THB
+
+    const tripDays = [
+      {
+        dayNum: 1,
+        date: "เสาร์ 26 ธ.ค. 2026",
+        shortDate: "26 ธ.ค.",
+        title: "กรุงเทพฯ ➔ แวะทานมื้อเย็นฮานอย ➔ โตเกียว",
+        badge: "Flight + Hanoi Layover",
+        badgeColor: "bg-orange-100 text-orange-800",
+        passInfo: "VietJet Air (VJ902 / VJ932) • ต่อเครื่องฮานอย 7 ชม. 55 นาที (พาสปอร์ตไทยไม่ต้องขอวีซ่า 30 วัน)",
+        transportCostJpy: 0,
+        ticketCostJpy: 0,
+        foodCostJpy: 3000,
+        transportSummary: "รวมตั๋วเครื่องบินแล้ว (+Grab ฮานอยแยกจ่าย VND/บัตร)",
+        ticketSummary: "—",
+        foodSummary: "สนามบิน BKK + มื้อเย็นฮานอย (~3,000¥)",
+        alertNote: "เวลาเวียดนามเท่าไทย (UTC+7) • ตอนเช็คอินสุวรรณภูมิให้ถามว่ากระเป๋าโหลด Check-through ถึงนาริตะไหม • หากไฟลท์ดีเลย์ลงหลัง 18:30 น. แนะนำรอในสนามบินแทน • เตรียม Visit Japan Web + แอป GO Taxi + แอป Grab + Tokyo Disney App ก่อนบิน",
+        steps: [
+          { time: "12:00 น.", title: "เช็คอินสนามบินสุวรรณภูมิ (BKK)", desc: "เคาน์เตอร์ VietJet Air โหลดสัมภาระ (สอบถามเรื่อง Check-through และขอ Boarding Pass 2 ใบ: VJ902 + VJ932) เตรียมพาสปอร์ต 3 เล่ม + QR Visit Japan Web ไว้ในมือถือ" },
+          { time: "15:05–17:00 น.", title: "ออกเดินทาง BKK ➔ HAN (VJ902)", desc: "บินถึงสนามบินนานาชาติโหน่ยบ่าย กรุงฮานอย อาคาร Terminal 2 (เวลาเวียดนามเท่าไทย ไม่ต้องปรับนาฬิกา)" },
+          { time: "17:00–17:45 น.", title: "ผ่าน ตม. เวียดนาม (ออกข้างนอก) & ฝากของ", desc: "เดินตามป้าย 'Immigration / Arrival (Exit)' (อย่าเข้าช่อง Transfer) พาสปอร์ตไทยเข้าฟรีไม่ต้องขอวีซ่า เตรียม Boarding Pass VJ932 เผื่อเจ้าหน้าที่ขอดู • หากมีเป้ใบใหญ่ฝากได้ที่ Locker Room ชั้น 2 ฝั่ง East Wing อาคาร T2 (เปิด 24 ชม. ~50,000–60,000 VND/3–4 ชม.)" },
+          {
+            time: "17:45–18:45 น.",
+            title: "🚕 เรียก Grab จาก T2 ชั้น 1 ➔ Old Quarter (ฮานอย)",
+            desc: "เดินออกประตูชั้น 1 อาคาร T2 เปิดแอป Grab (เผื่อรถติดช่วงเย็น ~40–60 นาที) กดปุ่มคัดลอกที่อยู่ด้านล่างไปวางในช่องปลายทางของ Grab ได้ทันที:<div class='mt-2.5 flex flex-wrap gap-2'><button type='button' onclick=\"copyGrab('21 Nguyen Huu Huan, Hoan Kiem, Hanoi', this)\" class='px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 transition'>📋 คัดลอกปลายทาง: Bun Cha Ta</button><button type='button' onclick=\"copyGrab('39 Nguyen Huu Huan, Hoan Kiem, Hanoi', this)\" class='px-2.5 py-1.5 rounded-lg bg-amber-600 text-white text-[11px] font-semibold hover:bg-amber-700 transition'>📋 คัดลอกปลายทาง: Cafe Giang</button><button type='button' onclick=\"copyGrab('10 Ly Quoc Su, Hoan Kiem, Hanoi', this)\" class='px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-800 border border-gray-200 text-[11px] font-semibold hover:bg-gray-200 transition'>📋 Pho 10 Ly Quoc Su</button><button type='button' onclick=\"copyGrab('5b Phu Doan, Hoan Kiem, Hanoi', this)\" class='px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-800 border border-gray-200 text-[11px] font-semibold hover:bg-gray-200 transition'>📋 Phở Gà Nguyệt</button><button type='button' onclick=\"copyGrab('4A Le Thanh Tong, Cua Nam, Hanoi', this)\" class='px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-800 border border-gray-200 text-[11px] font-semibold hover:bg-gray-200 transition'>📋 Luk Lak</button></div>"
+          },
+          {
+            time: "18:45–21:15 น.",
+            title: "🍜 มื้อเย็น Old Quarter & เดินเล่นทะเลสาบฮว่านเกี๋ยม",
+            desc: "ชุดคอมโบแนะนำ: ทาน <strong>Bun Cha Ta Hanoi</strong> (21 Nguyễn Hữu Huân • เปิด 08:00–22:00 น. มีแอร์ เมนูอังกฤษ) → เดินต่อไป <strong>คาเฟ่ซ่าง / Cafe Giang</strong> (39 Nguyễn Hữu Huân • เปิด 07:00–22:30 น. มีโกโก้ไข่ให้น้อง 7 ขวบ) • ตัวเลือกอื่น: <strong>Pho 10 Ly Quoc Su</strong> (10 Lý Quốc Sư • เฝอเนื้อ เปิดเสาร์ 06:00–21:45 น.), <strong>Phở Gà Nguyệt</strong> (5b Phủ Doãn • เฝอไก่ เปิด 06:30–00:00 น.), <strong>Luk Lak</strong> (4A Lê Thánh Tông • ห้องอาหาร เปิด 07:30–22:00 น.)"
+          },
+          {
+            time: "21:15–22:30 น.",
+            title: "🚕 เรียก Grab กลับสนามบิน Noi Bai (Terminal 2)",
+            desc: "เผื่อเวลากลับ ~45–60 นาที ถึงสนามบินก่อนเครื่องออกอย่างน้อย 2.5 ชม. รับกระเป๋าที่ฝากไว้ (ถ้ามี) ผ่านด่านตรวจความปลอดภัย + ตม. ขาออกเวียดนาม:<div class='mt-2.5 flex flex-wrap gap-2'><button type='button' onclick=\"copyGrab('Noi Bai International Airport Terminal 2', this)\" class='px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 transition'>📋 คัดลอกปลายทาง: Noi Bai Airport T2</button></div>"
+          },
+          { time: "00:55 น.", title: "ออกเดินทาง HAN ➔ NRT (VJ932)", desc: "ออกเดินทางข้ามคืนมุ่งหน้าสู่สนามบินนาริตะ อาคาร Terminal 2 (ถึงเช้าวันที่ 27 ธ.ค. เวลา 08:00 น.)" }
+        ],
+        meals: [
+          { meal: "เย็น (ฮานอย)", place: "Bun Cha Ta Hanoi (21 Nguyễn Hữu Huân)", menu: "หมูย่างถ่านขนมจีน Bún Chả & ปอเปี๊ยะทอดกรอบ (เปิด 08:00–22:00 น.)" },
+          { meal: "ของหวาน/เครื่องดื่ม", place: "คาเฟ่ซ่าง / Cafe Giang (39 Nguyễn Hữu Huân)", menu: "กาแฟไข่ฮานอย & โกโก้ไข่เย็นสำหรับเด็ก (เปิด 07:00–22:30 น.)" },
+          { meal: "ตัวเลือกสำรอง", place: "Pho 10 Ly Quoc Su / Phở Gà Nguyệt / Luk Lak", menu: "เฝอเนื้อ เฝอไก่ซุปใส หรือห้องอาหารเวียดนามสบายๆ" }
+        ],
+        shopping: ["Duty Free สนามบินสุวรรณภูมิ (หากต้องการซื้ออุปกรณ์กันหนาวเพิ่มเติม)", "เดินเล่นบรรยากาศถนนคนเดินคืนวันเสาร์รอบทะเลสาบฮว่านเกี๋ยม"]
+      },
+      {
+        dayNum: 2,
+        date: "อาทิตย์ 27 ธ.ค. 2026",
+        shortDate: "27 ธ.ค.",
+        title: "ถึงนาริตะ ➔ Kinshicho ➔ Asakusa & Skytree",
+        badge: "JR Pass Day 1",
+        badgeColor: "bg-emerald-100 text-emerald-700",
+        passInfo: "เปิดใช้ JR TOKYO Wide Pass วันแรก + ซื้อ Welcome Suica (ผู้ใหญ่ & เด็ก)",
+        transportCostJpy: 41375, // 40,000 Pass (updated Mar 2026) + 1,375 local
+        ticketCostJpy: 5600,
+        foodCostJpy: 11000,
+        transportSummary: "JR Wide Pass 3 ใบ (40,000¥) + บัส/ใต้ดิน (1,375¥)",
+        ticketSummary: "Tokyo Skytree 3 คน (5,600¥) | วัดเซ็นโซจิ ฟรี",
+        foodSummary: "Katsukura, ขนมอาซากุสะ, Solamachi (~11,000¥)",
+        alertNote: "ปรับเวลาเผื่อคิว ตม. และเคาน์เตอร์ JR ในวันอาทิตย์ปลายปีแล้ว (08:00 ถึงสนามบิน → ขึ้นรถไฟ ~10:20 น.) — รับ JR Pass + ตั๋ว GALA + ซื้อ Welcome Suica ทำได้ที่ชั้น B1 T2 ทั้งหมด",
+        steps: [
+          { time: "08:00–09:30 น.", title: "ลงเครื่อง NRT Terminal 2 • ผ่าน ตม. & รับกระเป๋า", desc: "เปิด QR Code จาก Visit Japan Web ผ่านด่านตรวจคนเข้าเมืองและศุลกากร รับกระเป๋าที่ชั้น 1F (เผื่อเวลา ~1.5 ชม. สำหรับวันหยุดสุดสัปดาห์ปลายปี)" },
+          { time: "09:30–10:15 น.", title: "ชั้น B1: รับ JR Pass + ตั๋ว GALA + ซื้อ Welcome Suica", desc: "มองป้าย 'Railways / Train (鉄道)' ลงบันไดเลื่อนไปชั้นใต้ดิน B1 เข้า JR EAST Travel Service Center (เคาน์เตอร์เดียวจบ! ยื่นพาสปอร์ต 3 เล่ม + QR เพื่อรับ JR Pass, ตั๋วที่นั่ง Tanigawa 471/412 และซื้อ Welcome Suica ผู้ใหญ่ 2 + เด็ก 1) *หากคิวยาว ใช้ตู้สแกนพาสปอร์ตรับ JR Pass ได้ ดูแท็บคู่มือมือใหม่" },
+          { time: "10:20–11:45 น.", title: "NRT Terminal 2·3 ➔ สถานี Kinshicho (JO22)", desc: "เข้าประตู JR (สีเขียว) สอดบัตร JR Pass เข้าไป (อย่าลืมดึงบัตรออก!) ลงชานชาลา JR Sobu Line (Rapid) มุ่งหน้า Tokyo/Kurihama นั่งยาว ~80–85 นาที ไม่ต้องเปลี่ยนสาย ลงสถานี Kinshicho (JO22) *หากมาถึงช้าสามารถขึ้น Narita Express (N'EX) ไปลง Tokyo แล้วต่อ JR Sobu Line 2 สถานีได้เช่นกัน" },
+          { time: "12:00 น.", title: "ทางออก Kinshicho South Exit ➔ ฝากกระเป๋าโรงแรม", desc: "ออกประตู JR South Exit (南口) มองไปทางขวา/ตรงข้าม เดิน 5 นาทีถึงโรงแรม Keisei Richmond Hotel Kinshicho ฝากกระเป๋าแล้วทานมื้อเที่ยงที่ห้าง Termina (ตึกสถานี Kinshicho ชั้น 5 ร้าน Katsukura)" },
+          { time: "14:00 น.", title: "Kinshicho ➔ วัดเซ็นโซจิ (Asakusa)", desc: "ใช้บัตร Welcome Suica แตะเข้าประตูรถไฟใต้ดิน Tokyo Metro Hanzomon Line (สถานี Z-13, ทางเข้าอยู่ใต้ห้างข้างสถานี JR) นั่ง 1 สถานีลง Oshiage (Z-14) เปลี่ยนสายเป็น Toei Asakusa Line ลงสถานี Asakusa (A-18) ออกทางออก Exit A4 หรือ Exit 1 เดิน 3 นาทีเจอโคมแดงคามินาริมง *(หรือนั่งรถบัส Toei Bus สาย 都02 หน้า South Exit)*" },
+          { time: "16:30 น.", title: "Asakusa ➔ Tokyo Skytree (วิวเย็น + ไฟกลางคืน)", desc: "แตะ Welcome Suica เข้าสถานี Tobu Asakusa Station (ตึก Matsuya) ขึ้น Tobu Skytree Line 1 สถานี (3 นาที) ลงสถานี Tokyo Skytree ขึ้นลิฟต์ไปจุดชมวิว Tembo Deck (350m)" },
+          { time: "19:30 น.", title: "Solamachi ➔ กลับโรงแรม Kinshicho", desc: "ทานมื้อเย็นชั้น 6 Tokyo Solamachi จากนั้นเดินลงสถานี Oshiage (Z-14) แตะ Welcome Suica ขึ้น Tokyo Metro Hanzomon Line (1 สถานี / 3 นาที) ลงสถานี Kinshicho (Z-13) ออกทางออก Exit 1/2 เดินกลับโรงแรม" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Katsukura (ห้าง Termina ชั้น 5 สถานี Kinshicho)", menu: "ทงคัตสึหมูทอดกรอบนุ่ม เติมข้าวและกะหล่ำปลีไม่อั้น" },
+          { meal: "ของว่าง", place: "ถนนนากามิเสะ Asakusa", menu: "ซาลาเปาทอด Kokonoe & ไอศกรีมชาเขียว Suzukien" },
+          { meal: "เย็น", place: "Tokyo Solamachi (ชั้น 6)", menu: "ราเมน Rokurinsha หรือซูชิสายพาน Toriton" }
+        ],
+        shopping: ["Tokyo Solamachi: Pokémon Center Skytree Town, Studio Ghibli, Sanrio และร้านขนมของฝาก", "Arcakit Kinshicho (Daiso / Akachan Honpo) — แวะช้อปให้เสร็จก่อน 31 ธ.ค.!"]
+      },
+      {
+        dayNum: 3,
+        date: "จันทร์ 28 ธ.ค. 2026",
+        shortDate: "28 ธ.ค.",
+        title: "Day Trip เล่นหิมะ GALA Yuzawa (Tanigawa 471 / 412)",
+        badge: "JR Pass Day 2",
+        badgeColor: "bg-sky-100 text-sky-700",
+        passInfo: "ใช้ JR TOKYO Wide Pass + ตั๋วที่นั่ง Tanigawa 471 (ไป) / 412 (กลับ)",
+        transportCostJpy: 0,
+        ticketCostJpy: 14750,
+        foodCostJpy: 10500,
+        transportSummary: "0 เยน (ครอบคลุมใน JR Wide Pass ทั้งหมด)",
+        ticketSummary: "กระเช้า+เล่นหิมะ (8,750¥) + เช่า Sled/บูท (6,000¥)",
+        foodSummary: "ข้าวปั้นมื้อเช้า, ศูนย์อาหาร Palpal, Tokyo Ramen St. (~10,500¥)",
+        alertNote: "ตั๋วชินคันเซ็นจริง: ขาไป Tanigawa 471 ออก 07:36 (ตู้ 10: 16E, 17D, 17E) | ขากลับ Tanigawa 412 ออก 15:56 (ตู้ 9: 6A, 6B, 6C) — เผื่อเวลาต่อรถและถึงสถานี 30–60 นาทีทั้งไปและกลับแล้วครับ",
+        steps: [
+          { time: "06:00 น.", title: "ออกจากโรงแรม ➔ สถานี Kinshicho (JR South Exit)", desc: "ซื้อข้าวปั้น/ขนมปัง/นมอุ่นจาก 7-Eleven หน้าโรงแรมไว้ทานบนชินคันเซ็น เดินเข้าประตู JR South Exit สอดบัตร JR Pass เข้าสถานี" },
+          { time: "06:20–06:35 น.", title: "JR Sobu Line (Rapid) ➔ Tokyo Station", desc: "ขึ้นรถไฟ JR Sobu Line (Rapid) ที่ชานชาลาฝั่งเข้าเมือง (Bound for Tokyo/Yokohama) นั่ง 2 สถานี (~8 นาที) ลงสถานี Tokyo (JO19) — ชานชาลาจะอยู่ชั้นใต้ดินลึก (B5F)" },
+          { time: "06:40–07:20 น.", title: "เดินเปลี่ยนสายไปชานชาลา Joetsu Shinkansen (เผื่อ 40 นาที)", desc: "ขึ้นลิฟต์/บันไดเลื่อนจาก B5F มองป้ายสีเขียว 'Joetsu Shinkansen (上越新幹線)' เดินตามป้ายขึ้นชั้นบน (ใช้เวลาเดินพร้อมเด็ก ~15–20 นาที) สอด JR Pass + ตั๋วที่นั่งเข้าประตูกั้น Shinkansen Transfer Gate แล้วดูบอร์ดไฟว่า Tanigawa 471 จอดชานชาลาไหน (ปกติชานชาลา 20–23) เดินไปยืนรอตรงป้าย Car 10 (10号車)" },
+          { time: "07:36–09:03 น.", title: "🚄 Tanigawa 471 • TOKYO ➔ GALA YUZAWA", desc: "นั่งตู้ 10 ที่นั่ง 16E, 17D, 17E (Reserved Seat) เดินทางตรงถึงสถานี GALA Yuzawa (เชื่อมต่ออาคาร Cowabunga Ski Center ทันที)" },
+          { time: "09:15–14:30 น.", title: "กิจกรรมลานสกี & Snow Enjoyment Park", desc: "ยื่น JR Pass รับส่วนลดที่เคาน์เตอร์ ซื้อตั๋วกระเช้า Gondola + เช่ารองเท้าบูทและถาดสไลด์ (Sled) 3 ชุด นั่งกระเช้าขึ้นยอดเขา (อาคาร Cheers) ทานมื้อเที่ยงศูนย์อาหาร Palpal" },
+          { time: "14:30–15:25 น.", title: "คืนอุปกรณ์ & เตรียมตัวขึ้นรถไฟ (เผื่อเวลา 30–60 นาที)", desc: "14:30 น. คืนบูท/ถาด Sled และนั่งกระเช้าลงมาที่อาคารหลัก เผื่อเวลาเข้าห้องน้ำ ซื้อของฝากนีงาตะ และเดินไปที่ชานชาลาอย่างช้า 15:25 น. ยืนรอที่ป้าย Car 9 (9号車)" },
+          { time: "15:56–17:20 น.", title: "🚄 Tanigawa 412 • GALA YUZAWA ➔ TOKYO", desc: "นั่งตู้ 9 ที่นั่ง 6A, 6B, 6C กลับถึงสถานี Tokyo เวลา 17:20 น." },
+          { time: "17:30–19:30 น.", title: "Tokyo Ramen Street ➔ กลับ Kinshicho", desc: "เดินออกจากโซนชินคันเซ็นไปฝั่ง Yaesu ชั้น B1 ทานมื้อค่ำที่ Tokyo Ramen Street จากนั้นลงไปชานชาลาใต้ดิน B5F สอด JR Pass ขึ้น JR Sobu Line (Rapid) 2 สถานีกลับ Kinshicho (JO22) ออก South Exit เดินกลับโรงแรม" }
+        ],
+        meals: [
+          { meal: "เช้า", place: "บนรถไฟชินคันเซ็น (ซื้อจาก 7-Eleven หน้าโรงแรม)", menu: "ข้าวปั้นโอนิกิริ แซนด์วิช และนมอุ่นๆ" },
+          { meal: "กลางวัน", place: "ศูนย์อาหาร Palpal (อาคาร Cheers บนยอดเขา GALA)", menu: "ข้าวแกงกะหรี่หมูทอด ราเมนซุปร้อน ข้าวหน้าหมูย่างนีงาตะ" },
+          { meal: "เย็น", place: "Tokyo Ramen Street (ชั้น B1 ฝั่ง Yaesu สถานีโตเกียว)", menu: "รวมร้านราเมนชื่อดังกว่า 8 ร้าน" }
+        ],
+        shopping: ["ร้านขายของฝากประจำจังหวัดนีงาตะ (ข้าวสาร ขนมโมจิ สาเก) ภายในสถานี GALA Yuzawa"]
+      },
+      {
+        dayNum: 4,
+        date: "อังคาร 29 ธ.ค. 2026",
+        shortDate: "29 ธ.ค.",
+        title: "Shibuya Sky, Harajuku & ศาลเจ้าเมจิ",
+        badge: "JR Pass Day 3",
+        badgeColor: "bg-purple-100 text-purple-700",
+        passInfo: "ใช้ JR TOKYO Wide Pass วันสุดท้าย (รถไฟ JR ฟรีทั้งวัน)",
+        transportCostJpy: 0,
+        ticketCostJpy: 6200,
+        foodCostJpy: 11800,
+        transportSummary: "0 เยน (ใช้ JR Wide Pass นั่งรถไฟ JR ฟรีทั้งวัน)",
+        ticketSummary: "Shibuya Sky 3 คน (6,200¥) | ศาลเจ้าเมจิ ฟรี",
+        foodSummary: "Uobei ซูชิ, เครป Harajuku, มื้อเย็น Kinshicho (~11,800¥)",
+        alertNote: "ทางเลือกง่ายสุดจาก Kinshicho ไป Shibuya คือ Tokyo Metro Hanzomon Line (ต่อเดียว 25 นาที ใช้ Welcome Suica ~250¥) แต่ถ้าอยากใช้ JR Pass ฟรีให้นั่ง JR Sobu → เปลี่ยน JR Yamanote ที่ Shinjuku",
+        steps: [
+          { time: "09:30 น.", title: "Kinshicho ➔ Shibuya Station", desc: "เข้าประตู JR South Exit สอด JR Pass ขึ้น JR Sobu Line (Local สีเหลือง) ลงสถานี Shinjuku (JB10) เดินเปลี่ยนชานชาลาเป็น JR Yamanote Line (สีเขียว Bound for Shibuya/Shinagawa) ลงสถานี Shibuya (JY20) ออกทางออก Hachiko Exit (ハチ公改札)" },
+          { time: "10:30 น.", title: "ห้าแยกชิบุย่า & Shibuya Sky", desc: "ถ่ายรูปห้าแยก Shibuya Crossing และรูปปั้นฮาจิโกะ แล้วเดินเข้าตึก Shibuya Scramble Square (เชื่อมสถานี JR) ขึ้นลิฟต์ชั้น 14 ไปจุดชมวิว Shibuya Sky" },
+          { time: "13:00 น.", title: "Shibuya ➔ Harajuku Station", desc: "กลับเข้าประตู JR สอด JR Pass ขึ้น JR Yamanote Line (1 สถานี / 3 นาที) ลงสถานี Harajuku (JY19) ออกทางออก Takeshita Exit (竹下口) เดินเที่ยวถนน Takeshita Street" },
+          { time: "15:30 น.", title: "ไหว้ขอพรศาลเจ้าเมจิ (Meiji Jingu)", desc: "เดินข้ามสะพานไม้ข้างสถานี Harajuku (ฝั่ง Omotesando Exit / Jingu Bridge) ลอดเสาโทริอิไม้ยักษ์ เดินเข้าไปในป่าใจกลางโตเกียว" },
+          { time: "17:30 น.", title: "Harajuku ➔ กลับโรงแรม Kinshicho", desc: "เข้าสถานี Harajuku สอด JR Pass ขึ้น JR Yamanote Line ไปลง Shinjuku (JY17) เปลี่ยนสายเป็น JR Sobu Line (สีเหลือง) ยิงยาวกลับสถานี Kinshicho (JB22) ออก South Exit" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Uobei Shibuya Dogenzaka", menu: "ซูชิสายพานความเร็วสูง รถไฟชินคันเซ็นจำลองวิ่งเสิร์ฟถึงโต๊ะ" },
+          { meal: "ของว่าง", place: "ถนน Takeshita (Harajuku)", menu: "เครปญี่ปุ่น Marion Crepes / Santa Monica Crepes" },
+          { meal: "เย็น", place: "รอบสถานี Kinshicho", menu: "Gyukatsu Motomura หรือปิ้งย่างยากินิกุ" }
+        ],
+        shopping: ["Shibuya PARCO ชั้น 6 (Nintendo TOKYO, Pokémon Center)", "MEGA Don Quijote Shibuya (7 ชั้น Tax-Free)", "Kiddy Land Harajuku"]
+      },
+      {
+        dayNum: 5,
+        date: "พุธ 30 ธ.ค. 2026",
+        shortDate: "30 ธ.ค.",
+        title: "Tokyo DisneySea Full Day (แผนหลัก + สำรองรถไฟ + GO Taxi)",
+        badge: "IC Card",
+        badgeColor: "bg-pink-100 text-pink-700",
+        passInfo: "แผนหลัก: Keisei Bus ตรง | แผนสำรอง: JR รถไฟ หรือ แท็กซี่ GO App",
+        transportCostJpy: 3760,
+        ticketCostJpy: 37400, // 25,400 + 12,000 DPA
+        foodCostJpy: 14000,
+        transportSummary: "Keisei Bus ไป-กลับ 3 คน (3,760¥) *สำรองดูด้านล่าง",
+        ticketSummary: "บัตรเข้า 3 คน (25,400¥) + เผื่อบัตรด่วน DPA (12,000¥)",
+        foodSummary: "ปราสาท Arendelle, ป๊อปคอร์น, Zambini (~14,000¥)",
+        alertNote: "อัปเดต Raging Spirits: จำกัดความสูง 117–195 ซม. (น้องสูง 122–125 ซม. เล่นได้!) • ช่วงพีค 30 ธ.ค. ควรสร้าง Group รวมบัตรทั้ง 3 ใบใน Tokyo Disney Resort App ไว้ก่อนเข้าปาร์ค เพื่อกด DPA/Standby Pass และ Mobile Order อาหารทันทีที่สแกนตั๋ว",
+        steps: [
+          { time: "07:00–07:15 น.", title: "แผนหลัก: รถบัสตรง Keisei Bus (Kinshicho ➔ DisneySea)", desc: "เดินออก Kinshicho South Exit (南口) ไปที่ป้ายรถบัสหมายเลข 3 หรือ 4 (มองป้าย Tokyo Disney Resort / 東京ディズニーリゾート) แตะ Welcome Suica ขึ้น Keisei Bus ยิงตรง (~40–45 นาที) ลงที่ Tokyo DisneySea Bus Terminal North หน้าประตูทางเข้า" },
+          { time: "แผนสำรอง A", title: "🚇 แผนสำรองรถไฟ (กรณีบัสเต็มหรือรถติดหนัก)", desc: "เข้าสถานี Kinshicho (JR South Exit) แตะ Welcome Suica ขึ้น JR Sobu Line (Rapid) ลง Tokyo Station (JO19) → เดินตามป้ายสีแดง 'Keiyo Line (京葉線)' (ใช้เวลาเดิน 10–15 นาที มีทางเลื่อน) ลงชานชาลาใต้ดิน Keiyo Line นั่ง ~16 นาที ลง Maihama Station (JE07) ออก South Exit เดินไปทางซ้ายขึ้นรถไฟรางเดี่ยว Disney Resort Line (Monorail) ลงสถานี Tokyo DisneySea Station (~300¥/คน)" },
+          { time: "แผนสำรอง B", title: "🚕 แผนสำรองแท็กซี่ (จองล่วงหน้าผ่านแอป GO)", desc: "เปิดแอป GO เลือก 'AI Reservation' จองล่วงหน้า 15 นาที–7 วัน ตั้งจุดรับหน้า Keisei Richmond Hotel Kinshicho → ปลายทาง Tokyo DisneySea (จ่ายผ่าน GO Pay ด้วยบัตรเครดิตเท่านั้น! ประมาณ 6,500–8,000¥ + ค่าจอง ~370–980¥ + ค่าเรียก ~500¥ + ค่าแอป ~100¥) *ดูขั้นตอนละเอียดในแท็บคู่มือมือใหม่" },
+          { time: "08:00–08:30 น.", title: "เข้าปาร์ค & กดจองโซน Fantasy Springs", desc: "ทันทีที่สแกน QR ผ่านประตู เปิด Tokyo Disney Resort App รีบกด Standby Pass / ซื้อ DPA โซน Fantasy Springs (Frozen / Peter Pan) และกด Mobile Order สั่งอาหารในโซนนี้ไว้ด้วย" },
+          { time: "10:00 น.", title: "ตะลุยเครื่องเล่นสายท้าทาย", desc: "Journey to the Center of the Earth, Tower of Terror, Indiana Jones, Raging Spirits (สูงขั้นต่ำ 117 ซม.) และ Soaring: Fantastic Flight" },
+          { time: "19:15 น.", title: "ชมโชว์เหนือน้ำ Believe! Sea of Dreams", desc: "บริเวณอ่าว Mediterranean Harbor (ควรมารอหาที่ยืนก่อนเริ่ม ~30 นาที)" },
+          { time: "20:45 น.", title: "ขากลับ: DisneySea ➔ Kinshicho", desc: "เดินออกประตูทางเข้า ไปรอที่ป้ายรถบัส Keisei Bus ชานชาลาที่ระบุ 'Kinshicho Station (錦糸町駅)' แตะ Welcome Suica นั่งตรงกลับถึงหน้าสถานี Kinshicho (หากคิวยาวมากให้ใช้ Monorail → Maihama → Keiyo Line → Tokyo → Sobu Line กลับแทน)" }
+        ],
+        meals: [
+          { meal: "กลางวัน", place: "Royal Banquet of Arendelle (ต้องกด Mobile Order)", menu: "เซ็ตอาหารในปราสาท Frozen หรืออาหารจีน Vulcania ในถ้ำภูเขาไฟ" },
+          { meal: "ของว่าง", place: "ซุ้มอาหารในปาร์ค", menu: "ป๊อปคอร์นถังลิมิเต็ด ไอศกรีมมิกกี้เมาส์ ขาไก่งวงรมควัน" },
+          { meal: "เย็น", place: "Zambini Brothers' Ristorante", menu: "พาสต้าและพิซซ่าสไตล์อิตาเลียน วิวท่าเรือ" }
+        ],
+        shopping: ["ร้านค้าใน Tokyo DisneySea (หมวกคาแรคเตอร์, ตุ๊กตา Duffy & Friends, ขนมกล่องเหล็ก)"]
+      },
+      {
+        dayNum: 6,
+        date: "พฤหัสบดี 31 ธ.ค. 2026",
+        shortDate: "31 ธ.ค.",
+        title: "ตลาด Ameyoko ➔ LEGOLAND (เข้าก่อนปิดเร็ว!) ➔ Gundam",
+        badge: "New Year's Eve",
+        badgeColor: "bg-amber-100 text-amber-800",
+        passInfo: "แตะบัตร Welcome Suica ตลอดวัน (ปรับลำดับรับมือเวลาปิดสิ้นปี)",
+        transportCostJpy: 2925,
+        ticketCostJpy: 8400,
+        foodCostJpy: 9000,
+        transportSummary: "JR Line + รถไฟ Yurikamome ไป-กลับ 3 คน (2,925¥)",
+        ticketSummary: "LEGOLAND Discovery Center 3 คน (8,400¥) | Gundam ฟรี",
+        foodSummary: "สตรีทฟู้ดตลาด Ameyoko & โซบะข้ามปี (~9,000¥)",
+        alertNote: "ปรับลำดับใหม่สำหรับ 31 ธ.ค. 2026: LEGOLAND ปิดเร็ว 17:00 น. / ร้านค้า DiverCity ปิด 19:00 น. / Arcakit Kinshicho ปิด 18:00 น. (1 ม.ค. ปิดทั้งตึก) — รีบกลับก่อนค่ำเพราะมีงาน Comiket 109 วันสุดท้ายที่ Big Sight ทำให้รถไฟ Yurikamome แน่น!",
+        steps: [
+          { time: "09:00 น.", title: "Kinshicho ➔ ตลาด Ameyoko (Ueno)", desc: "เข้าประตู JR South Exit แตะ Welcome Suica ขึ้น JR Sobu Line (สีเหลือง) ลง Akihabara (JB19) เปลี่ยนเป็น JR Yamanote Line (สีเขียว) ลงสถานี Ueno (JY05) ออกทางออก Shinobazu Exit (不忍口) ข้ามถนนเข้าตลาด Ameyoko" },
+          { time: "09:30–11:00 น.", title: "เดินเล่นตลาด Ameyoko & ตึกม่วง Takeya", desc: "สัมผัสบรรยากาศคนโตเกียวซื้อของปีใหม่ (คนแน่นมาก ควรจับมือน้อง 7 ขวบตลอดเวลา) แวะตึกม่วง Takeya (เดินไปทางสถานี Okachimachi) หากต้องการซื้อขนม/ของฝาก" },
+          { time: "11:15–12:15 น.", title: "Ueno ➔ Odaiba (รถไฟไร้คนขับ Yurikamome)", desc: "แตะ Welcome Suica ขึ้น JR Yamanote Line จาก Ueno ลงสถานี Shimbashi (JY29) ออกทางออก Shiodome/Yurikamome Exit เดินขึ้นสถานี Yurikamome Line (สาย U) นั่งข้ามสะพานสายรุ้ง Rainbow Bridge ลงสถานี Odaiba-kaihinkoen (U06) จะเดินเข้าห้าง Decks ใกล้ที่สุด" },
+          { time: "12:15–15:30 น.", title: "มื้อเที่ยง & LEGOLAND Discovery Center (เข้าก่อนปิด 17:00 น.!)", desc: "ทานมื้อเที่ยงที่ห้าง Decks Tokyo Beach แล้วเข้า LEGOLAND (ชั้น 3 Island Mall) เพื่อมีเวลาเล่นเต็มที่ ~2.5–3 ชม. ก่อนปิดเร็วเวลา 17:00 น." },
+          { time: "15:30–17:00 น.", title: "DiverCity Tokyo Plaza (Unicorn Gundam & Gundam Base)", desc: "เดินเชื่อมทางเดินลอยฟ้า (~7 นาที) ไปตึก DiverCity Tokyo Plaza ถ่ายรูปหุ่นยนต์ Unicorn Gundam ยักษ์ (ลานด้านหน้า) และแวะช้อป Gundam Base ชั้น 7 (โซนร้านค้าปิดเร็ว 19:00 น. / ฟู้ดคอร์ทปิด 20:00 น.)" },
+          { time: "17:15–18:30 น.", title: "Odaiba ➔ กลับโรงแรม Kinshicho (เผื่อคนแน่น Comiket)", desc: "เดินไปสถานี Daiba (U07) ขึ้น Yurikamome Line กลับไปสถานี Shimbashi (U01) — *ช่วงเย็น 31 ธ.ค. งาน Comic Market 109 ที่ Big Sight เลิกพอดี คนจะแน่นมาก* จาก Shimbashi ต่อ JR Sobu Line (Rapid) 2 สถานีถึง Kinshicho (JO22) ทานโซบะข้ามปี (Toshikoshi Soba)" }
+        ],
+        meals: [
+          { meal: "เช้า-สาย", place: "ตลาด Ameyoko (Ueno)", menu: "ข้าวหน้าปลาดิบ Minatoya ทาโกะยากิยักษ์ สตรอว์เบอร์รีเสียบไม้" },
+          { meal: "เที่ยง", place: "Decks Tokyo Beach (Odaiba)", menu: "อาหารญี่ปุ่น/ฟู้ดคอร์ทใกล้ LEGOLAND" },
+          { meal: "เย็น", place: "ย่าน Kinshicho", menu: "Toshikoshi Soba (โซบะข้ามปีตามธรรมเนียมญี่ปุ่น)" }
+        ],
+        shopping: ["ตึกม่วง Takeya (Ueno) Tax-Free", "The Gundam Base Tokyo (DiverCity Odaiba)"]
+      },
+      {
+        dayNum: 7,
+        date: "ศุกร์ 1 ม.ค. 2027",
+        shortDate: "1 ม.ค.",
+        title: "ขอพรปีใหม่ Hatsumode ➔ สนามบินฮาเนดะ (HND T3) ➔ กลับไทย",
+        badge: "Return Flight",
+        badgeColor: "bg-indigo-100 text-indigo-700",
+        passInfo: "แตะบัตร Welcome Suica ไปสนามบินฮาเนดะ (HND T3)",
+        transportCostJpy: 1325,
+        ticketCostJpy: 0,
+        foodCostJpy: 6000,
+        transportSummary: "JR Sobu + Keikyu Line ไปฮาเนดะ 3 คน (1,325¥)",
+        ticketSummary: "เข้าฟรี (Hatsumode สวน Kinshi Park)",
+        foodSummary: "มื้อเช้าสะดวกซื้อ & มื้อกลางวันสนามบิน HND (~6,000¥)",
+        alertNote: "วันที่ 1 ม.ค. ห้าง Arcakit Kinshicho ปิดทั้งตึก! ให้เช็คของฝากที่ยังขาดแล้วซื้อที่ Duty Free สนามบินฮาเนดะแทน",
+        steps: [
+          { time: "08:30–10:15 น.", title: "เช็คเอาท์ & ขอพรปีใหม่ (Hatsumode)", desc: "ฝากกระเป๋าเดินทางไว้ที่ล็อบบี้โรงแรม เดินรับลมหนาวขอพรวันแรกของปีที่สวน Kinshi Park (อยู่ทางออก North Exit ฝั่งตรงข้าม) และศาลเจ้าท้องถิ่นใกล้เคียง" },
+          { time: "10:45–11:45 น.", title: "Kinshicho ➔ สนามบินฮาเนดะ (HND T3)", desc: "รับกระเป๋า แตะ Welcome Suica เข้าประตู JR South Exit ขึ้น JR Sobu Line (Rapid) ลงสถานี Shinagawa (JT03 / ~18 นาที) มองป้าย 'Keikyu Line (京急線)' เดินเปลี่ยนสาย (~5–10 นาที) ขึ้น Keikyu Airport Line ขบวนไป Haneda Airport (ใช้เวลา ~20 นาที) ลงสถานี Haneda Airport Terminal 3" },
+          { time: "11:45–14:00 น.", title: "เช็คอิน Air China & ช้อป Duty Free", desc: "เช็คอินเคาน์เตอร์ Air China โหลดสัมภาระ ทานอาหารที่ Edo Koji (ชั้น 4 โซนก่อนเข้า ตม.) และซื้อของฝาก Tokyo Banana / Royce / Shiroi Koibito ใน Duty Free" },
+          { time: "14:20 น.", title: "เดินทางกลับ HND ➔ PEK ➔ BKK", desc: "บินเที่ยวบิน CA182 แวะเปลี่ยนเครื่องที่ปักกิ่ง (17:40–20:00 น.) ต่อเที่ยวบิน CA979 ถึงสุวรรณภูมิเวลา 00:10 น. (เช้าวันที่ 2 ม.ค. 2027)" }
+        ],
+        meals: [
+          { meal: "เช้า", place: "ร้านสะดวกซื้อ / คาเฟ่แถว Kinshicho", menu: "กาแฟ ขนมปัง แซนด์วิชยามเช้า" },
+          { meal: "กลางวัน", place: "Edo Koji (สนามบินฮาเนดะ Terminal 3 ชั้น 4)", menu: "อาหารญี่ปุ่นเซ็ตสุดท้ายก่อนขึ้นเครื่องกลับ" }
+        ],
+        shopping: ["ร้าน Duty Free สนามบินฮาเนดะ Terminal 3 (Tokyo Banana, Royce, Shiroi Koibito)"]
+      }
+    ];
+
+    const attractionsData = [
+      { day: "Day 2", name: "วัดเซ็นโซจิ (Senso-ji)", desc: "โคมแดงคามินาริมง เสี่ยงเซียมซี ถนนนากามิเสะ", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 2", name: "Tokyo Skytree (Tembo Deck 350m)", desc: "ชมวิวโตเกียวยามเย็น–กลางคืน 360 องศา", priceText: "ผู้ใหญ่ 2,300¥ × 2 | เด็ก 1,000¥", totalJpy: 5600 },
+      { day: "Day 3", name: "GALA Yuzawa Snow Resort", desc: "ตั๋วกระเช้า Gondola + เล่นหิมะ + เช่า Sled & บูท 3 ชุด (ชินคันเซ็น Tanigawa 471/412)", priceText: "กระเช้า 8,750¥ + เช่าอุปกรณ์ 6,000¥", totalJpy: 14750 },
+      { day: "Day 4", name: "Shibuya Sky", desc: "จุดชมวิวบนดาดฟ้าตึก Shibuya Scramble Square", priceText: "ผู้ใหญ่ 2,500¥ × 2 | เด็ก 1,200¥", totalJpy: 6200 },
+      { day: "Day 4", name: "ศาลเจ้าเมจิ (Meiji Jingu)", desc: "เดินลอดเสาโทริอิไม้ยักษ์ ผ่านป่าใจกลางเมือง", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 5", name: "Tokyo DisneySea (1-Day + DPA)", desc: "Fantasy Springs + เครื่องเล่นสายลุย (Raging Spirits ขั้นต่ำ 117 ซม.) + โชว์กลางคืน", priceText: "บัตรเข้า 25,400¥ + เผื่อ DPA 12,000¥", totalJpy: 37400, isDpaIncluded: true },
+      { day: "Day 6", name: "LEGOLAND Discovery Center", desc: "โซนตัวต่อเลโก้ เครื่องเล่น 4D เมืองจำลองโตเกียว (31 ธ.ค. ปิดเร็ว 17:00 น.)", priceText: "2,800¥ × 3 คน (จองออนไลน์)", totalJpy: 8400 },
+      { day: "Day 6", name: "Odaiba & Unicorn Gundam", desc: "ถ่ายรูปหุ่นยนต์กันดั้มยักษ์แปลงร่าง (DiverCity 31 ธ.ค. ร้านค้าปิด 19:00 น.)", priceText: "เข้าฟรี", totalJpy: 0 },
+      { day: "Day 7", name: "สวน Kinshi Park / วัดท้องถิ่น", desc: "ร่วมประเพณี Hatsumode ขอพรวันขึ้นปีใหม่", priceText: "เข้าฟรี", totalJpy: 0 }
+    ];
+
+    const shoppingPlaces = [
+      {
+        area: "1. ย่าน Kinshicho (รอบโรงแรม — เดินช้อปได้ทุกเย็น)",
+        items: "Kinshicho PARCO & Termina (Uniqlo, GU, Loft, Muji, ซูเปอร์ Seiyu/Life) และตึก Arcakit (Daiso ขนาดใหญ่, Akachan Honpo ของใช้เด็ก) — ⚠️ Arcakit 31 ธ.ค. ปิด 18:00 น. / 1 ม.ค. ปิดทั้งตึก!"
+      },
+      {
+        area: "2. ห้าง Tokyo Solamachi (Day 2 — ใต้ตึก Skytree)",
+        items: "Pokémon Center Skytree Town, Donguri Republic (Studio Ghibli), Sanrio และร้านขนมของฝากขึ้นชื่อของญี่ปุ่น"
+      },
+      {
+        area: "3. ย่าน Shibuya & Harajuku (Day 4)",
+        items: "Shibuya PARCO ชั้น 6 (Nintendo TOKYO, Pokémon Center, Capcom), MEGA Don Quijote Shibuya (7 ชั้น Tax-Free) และ Kiddy Land Harajuku (4 ชั้น)"
+      },
+      {
+        area: "4. ย่าน Ueno & Odaiba (Day 6)",
+        items: "ตึกม่วง Takeya (Ueno) แหล่งรวมขนม วิตามิน เครื่องสำอาง Tax-Free และ The Gundam Base Tokyo ที่ DiverCity Odaiba (31 ธ.ค. ปิด 19:00 น.)"
+      }
+    ];
+
+    let selectedDay = 2;
+    let includeDpa = true;
+
+    function formatNumber(num) {
+      return Math.round(num).toLocaleString('th-TH');
+    }
+
+    function updateAllCalculations() {
+      const dpaDeduction = includeDpa ? 0 : 12000;
+      const totalTransportJpy = tripDays.reduce((sum, d) => sum + d.transportCostJpy, 0);
+      const totalTicketJpy = tripDays.reduce((sum, d) => sum + d.ticketCostJpy, 0) - dpaDeduction;
+      const totalFoodJpy = tripDays.reduce((sum, d) => sum + d.foodCostJpy, 0);
+      const grandTotalJpy = totalTransportJpy + totalTicketJpy + totalFoodJpy;
+
+      document.getElementById('kpi-total-jpy').textContent = `${formatNumber(grandTotalJpy)} เยน (100¥ ≈ 23฿)`;
+      document.getElementById('kpi-total-thb').textContent = `~${formatNumber(grandTotalJpy * RATE)} ฿`;
+
+      const transportPct = ((totalTransportJpy / grandTotalJpy) * 100).toFixed(1);
+      document.getElementById('kpi-transport-jpy').textContent = `${formatNumber(totalTransportJpy)} เยน (${transportPct}%)`;
+      document.getElementById('kpi-transport-thb').textContent = `~${formatNumber(totalTransportJpy * RATE)} ฿`;
+
+      const ticketPercent = ((totalTicketJpy / grandTotalJpy) * 100).toFixed(1);
+      document.getElementById('kpi-ticket-jpy').textContent = `${formatNumber(totalTicketJpy)} เยน (${ticketPercent}%)`;
+      document.getElementById('kpi-ticket-thb').textContent = `~${formatNumber(totalTicketJpy * RATE)} ฿`;
+
+      const foodPct = ((totalFoodJpy / grandTotalJpy) * 100).toFixed(1);
+      document.getElementById('kpi-food-jpy').textContent = `${formatNumber(totalFoodJpy)} เยน (${foodPct}%)`;
+      document.getElementById('kpi-food-thb').textContent = `~${formatNumber(totalFoodJpy * RATE)} ฿`;
+
+      document.getElementById('table-grand-jpy').textContent = `${formatNumber(grandTotalJpy)} เยน`;
+      document.getElementById('table-grand-thb').textContent = `~${formatNumber(grandTotalJpy * RATE)} บาท`;
+
+      renderBudgetTable();
+      renderAttractionsTable();
+      renderDayDetail(selectedDay);
+    }
+
+    function renderDayPills() {
+      const container = document.getElementById('day-pills-container');
+      container.innerHTML = tripDays.map(d => `
+        <button onclick="selectDay(${d.dayNum})"
+          class="day-pill flex-shrink-0 px-4 py-2.5 rounded-2xl text-left border transition ${d.dayNum === selectedDay ? 'active border-blue-600' : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'}">
+          <div class="text-[11px] font-semibold opacity-80">Day ${d.dayNum} • ${d.shortDate}</div>
+          <div class="text-xs font-bold mt-0.5 truncate max-w-[160px]">${d.title.split('➔').pop().trim()}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectDay(dayNum) {
+      selectedDay = dayNum;
+      renderDayPills();
+      renderDayDetail(dayNum);
+    }
+
+    function renderDayDetail(dayNum) {
+      const day = tripDays.find(d => d.dayNum === dayNum);
+      if (!day) return;
+
+      const effectiveTicketJpy = (day.dayNum === 5 && !includeDpa) ? day.ticketCostJpy - 12000 : day.ticketCostJpy;
+      const dayTotalJpy = day.transportCostJpy + effectiveTicketJpy + day.foodCostJpy;
+
+      const timelineCard = document.getElementById('day-timeline-card');
+      timelineCard.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-gray-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${day.badgeColor}">${day.badge}</span>
+              <span class="text-xs font-medium text-gray-500">${day.date}</span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-900 mt-1.5">Day ${day.dayNum}: ${day.title}</h2>
+          </div>
+          <div class="bg-blue-50 px-3.5 py-2 rounded-xl text-right">
+            <span class="text-[11px] text-blue-600 font-medium block">งบประมาณวันนี้ (3 คน)</span>
+            <span class="text-base font-bold text-blue-900">${formatNumber(dayTotalJpy)}¥ (~${formatNumber(dayTotalJpy * RATE)}฿)</span>
+          </div>
+        </div>
+
+        <div class="mt-3 bg-gray-50 px-3.5 py-2.5 rounded-xl text-xs text-gray-700 flex items-start gap-2">
+          <span>🎫</span>
+          <span><strong>ตั๋วเดินทางหลัก:</strong> ${day.passInfo}</span>
+        </div>
+
+        ${day.alertNote ? `
+        <div class="mt-2.5 mb-5 bg-amber-50 border border-amber-200/70 px-3.5 py-2.5 rounded-xl text-xs text-amber-950 flex items-start gap-2 leading-relaxed">
+          <span>⚠️</span>
+          <span>${day.alertNote}</span>
+        </div>` : '<div class="mb-4"></div>'}
+
+        <div class="space-y-5 mt-4">
+          ${day.steps.map((step, idx) => `
+            <div class="timeline-item relative pl-8 timeline-line">
+              <div class="w-6 h-6 rounded-full ${step.time.includes('แผนสำรอง') ? 'bg-amber-500' : 'bg-blue-600'} text-white text-xs font-bold flex items-center justify-center absolute left-0 top-0.5 shadow-sm">
+                ${step.time.includes('สำรอง A') ? 'A' : (step.time.includes('สำรอง B') ? 'B' : idx + 1)}
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold ${step.time.includes('แผนสำรอง') ? 'text-amber-700 bg-amber-50' : 'text-blue-600 bg-blue-50'} px-2 py-0.5 rounded-md">${step.time}</span>
+                <h3 class="text-sm font-bold text-gray-900">${step.title}</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">${step.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const sideCard = document.getElementById('day-side-card');
+      sideCard.innerHTML = `
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-1.5">
+            <span>💵</span> สรุปค่าใช้จ่าย Day ${day.dayNum}
+          </h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between items-start gap-2 pb-2 border-b border-gray-100">
+              <span class="text-gray-500">ค่าเดินทาง:</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(day.transportCostJpy)}¥</span>
+            </div>
+            <div class="flex justify-between items-start gap-2 pb-2 border-b border-gray-100">
+              <span class="text-gray-500">ค่าเข้าสถานที่:</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(effectiveTicketJpy)}¥</span>
+            </div>
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-gray-500">ค่าอาหาร (ประมาณ):</span>
+              <span class="font-semibold text-gray-800 text-right">${formatNumber(day.foodCostJpy)}¥</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-1.5">
+            <span>🍽️</span> แพลนร้านอาหารประจำวัน
+          </h3>
+          <div class="space-y-3">
+            ${day.meals.map(m => `
+              <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-100/80">
+                <div class="text-[11px] font-bold text-amber-800">${m.meal} • ${m.place}</div>
+                <div class="text-xs text-gray-700 mt-0.5">${m.menu}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="apple-card p-5">
+          <h3 class="text-sm font-bold text-gray-900 mb-2.5 flex items-center gap-1.5">
+            <span>🛍️</span> พิกัดช้อปปิ้งแนะนำ
+          </h3>
+          <ul class="space-y-2 text-xs text-gray-600 list-disc pl-4">
+            ${day.shopping.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderAttractionsTable() {
+      const tbody = document.getElementById('attractions-table-body');
+      tbody.innerHTML = attractionsData.map(item => {
+        const jpy = (item.isDpaIncluded && !includeDpa) ? 25400 : item.totalJpy;
+        const priceDisplay = (item.isDpaIncluded && !includeDpa) ? "บัตรเข้า 1-Day Passport 3 คน (25,400¥)" : item.priceText;
+        return `
+          <tr class="hover:bg-gray-50/80">
+            <td class="py-3 px-3 font-semibold text-gray-700 whitespace-nowrap">${item.day}</td>
+            <td class="py-3 px-3 font-bold text-gray-900">${item.name}</td>
+            <td class="py-3 px-3 text-gray-600 text-xs">${item.desc}</td>
+            <td class="py-3 px-3 text-gray-700 text-xs">${priceDisplay}</td>
+            <td class="py-3 px-3 text-right font-bold ${jpy === 0 ? 'text-emerald-600' : 'text-gray-900'} whitespace-nowrap">
+              ${jpy === 0 ? '0 บาท' : `~${formatNumber(jpy * RATE)} บาท`}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBudgetTable() {
+      const tbody = document.getElementById('budget-table-body');
+      tbody.innerHTML = tripDays.map(d => {
+        const ticketJpy = (d.dayNum === 5 && !includeDpa) ? d.ticketCostJpy - 12000 : d.ticketCostJpy;
+        const ticketText = (d.dayNum === 5 && !includeDpa) ? "บัตรเข้า DisneySea 3 คน (25,400¥)" : d.ticketSummary;
+        const rowTotalJpy = d.transportCostJpy + ticketJpy + d.foodCostJpy;
+        return `
+          <tr class="hover:bg-gray-50/80">
+            <td class="py-3 px-3 font-bold text-gray-900 whitespace-nowrap">Day ${d.dayNum}<br><span class="text-[11px] font-normal text-gray-500">${d.shortDate}</span></td>
+            <td class="py-3 px-3 text-xs text-gray-700">${d.transportSummary}</td>
+            <td class="py-3 px-3 text-xs text-gray-700">${ticketText}</td>
+            <td class="py-3 px-3 text-xs text-gray-700">${d.foodSummary}</td>
+            <td class="py-3 px-3 text-right font-semibold text-gray-900 whitespace-nowrap">${formatNumber(rowTotalJpy)}¥</td>
+            <td class="py-3 px-3 text-right font-bold text-blue-600 whitespace-nowrap">~${formatNumber(rowTotalJpy * RATE)} ฿</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderFoodAndShoppingGuides() {
+      const foodContainer = document.getElementById('food-guide-container');
+      foodContainer.innerHTML = tripDays.filter(d => d.dayNum >= 1).map(d => `
+        <div class="border border-gray-100 rounded-2xl p-4 bg-gray-50/50">
+          <div class="font-bold text-sm text-gray-900 mb-2">Day ${d.dayNum} (${d.shortDate}) — ${d.title.split('➔').pop().trim()}</div>
+          <div class="space-y-1.5 text-xs">
+            ${d.meals.map(m => `
+              <div class="flex gap-2">
+                <span class="font-semibold text-amber-700 min-w-[65px]">${m.meal}:</span>
+                <span class="text-gray-700"><strong>${m.place}</strong> — ${m.menu}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const shopContainer = document.getElementById('shopping-guide-container');
+      shopContainer.innerHTML = shoppingPlaces.map(s => `
+        <div class="border border-gray-100 rounded-2xl p-4 bg-purple-50/30">
+          <div class="font-bold text-sm text-purple-950 mb-1">${s.area}</div>
+          <p class="text-xs text-gray-700 leading-relaxed">${s.items}</p>
+        </div>
+      `).join('');
+    }
+
+    function switchMainTab(tabName) {
+      ['itinerary', 'guide', 'attractions', 'food', 'budget'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('active');
+        btn.classList.add('text-gray-600');
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.classList.add('active');
+      activeBtn.classList.remove('text-gray-600');
+    }
+
+    function copyGrab(text, btn) {
+      const done = () => {
+        const old = btn.innerHTML;
+        btn.innerHTML = '✅ คัดลอกแล้ว! วางใน Grab ได้เลย';
+        setTimeout(() => { btn.innerHTML = old; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }
+    }
+
+    document.getElementById('toggle-dpa').addEventListener('change', (e) => {
+      includeDpa = e.target.checked;
+      updateAllCalculations();
+    });
+
+    // Initial Render
+    renderDayPills();
+    renderFoodAndShoppingGuides();
+    updateAllCalculations();
+  </script>
+</body>
+</html>
